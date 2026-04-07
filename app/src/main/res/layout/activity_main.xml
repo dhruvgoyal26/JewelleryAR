@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- Camera Area — CLEAN -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/cameraPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.example.jewelleryar.OverlayView
+            android:id="@+id/overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Selected Jewellery Info — BOTTOM RIGHT -->
+        <LinearLayout
+            android:id="@+id/layoutSelectedInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_card_white_gold"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/textSelectedJewellery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#333333"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnEstimate"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_button_gold"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:text="Estimate Price"
+                android:textAllCaps="false"
+                android:paddingHorizontal="16dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"/>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Category Tabs — Radhika gold bar style -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:fillViewport="true"
+        android:background="#D4A017">
+
+        <LinearLayout
+            android:id="@+id/layoutCategoryTabs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingVertical="8dp"
+            android:paddingHorizontal="8dp"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tabAll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="All"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="5dp"
+                android:background="@drawable/bg_tab_active"/>
+
+            <TextView
+                android:id="@+id/tabEarrings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Earrings"
+                android:textColor="#FFF8E1"
+                android:textSize="13sp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="5dp"
+                android:layout_marginStart="4dp"/>
+
+            <TextView
+                android:id="@+id/tabNecklaces"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Necklaces"
+                android:textColor="#FFF8E1"
+                android:textSize="13sp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="5dp"
+                android:layout_marginStart="4dp"/>
+
+            <TextView
+                android:id="@+id/tabPendants"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pendants"
+                android:textColor="#FFF8E1"
+                android:textSize="13sp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="5dp"
+                android:layout_marginStart="4dp"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Filter Grid -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvFilters"
+        android:layout_width="match_parent"
+        android:layout_height="115dp"
+        android:background="#FFFDF5"
+        android:clipToPadding="false"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="4dp"/>
+
+    <!-- Bottom Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFDF5"
+        android:theme="@style/BottomNavOverlay"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemTextColor="@color/nav_item_color"
+        app:itemRippleColor="@android:color/transparent"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
+
+</LinearLayout>

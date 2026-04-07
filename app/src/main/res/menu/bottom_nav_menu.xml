@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_liverate"
+        android:title="Liverate"
+        android:icon="@android:drawable/ic_menu_sort_by_size" />
+    <item
+        android:id="@+id/nav_camera"
+        android:title="AR Try-On"
+        android:icon="@android:drawable/ic_menu_camera" />
+    <item
+        android:id="@+id/nav_shop"
+        android:title="Shop"
+        android:icon="@android:drawable/ic_menu_mapmode" />
+    <item
+        android:id="@+id/nav_contact"
+        android:title="Contact"
+        android:icon="@android:drawable/ic_menu_call" />
+</menu>
